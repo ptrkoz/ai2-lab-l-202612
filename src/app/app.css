@@ -1,0 +1,15 @@
+header {
+  background-color: blue;
+  color: white;
+}
+
+.navLinks {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+}
+
+footer {
+  background-color: green;
+  color: white;
+}

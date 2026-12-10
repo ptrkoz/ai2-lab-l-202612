@@ -1,0 +1,9 @@
+PUT http://localhost:54792/todos/Woey0cu1z54
+Content-Type: application/json
+
+{
+  "title": "Test task",
+  "deadline": "2027-01-01",
+  "completed": true,
+  "archived": false
+}

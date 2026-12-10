@@ -1,0 +1,35 @@
+<div class="container">
+  <form class="new-task" (ngSubmit)="addTask()">
+    <label for="task-title">Nazwa zadania</label>
+    <input id="task-title" name="title" type="text" [(ngModel)]="newTask.title" required />
+    <label for="task-deadline">Termin</label>
+    <input id="task-deadline" name="deadline" type="date" [(ngModel)]="newTask.deadline" />
+    <button type="submit">Dodaj zadanie</button>
+    @if (addError) {
+      <p role="alert">Nie udało się dodać zadania. Spróbuj ponownie.</p>
+    }
+  </form>
+
+  @if (changeError) {
+    <p role="alert">Nie udało się zmienić stanu zadania. Spróbuj ponownie.</p>
+  }
+  @if (archiveError) {
+    <p role="alert">Nie udało się zarchiwizować wszystkich zadań. Spróbuj ponownie.</p>
+  }
+  <button type="button" (click)="archiveCompleted()" [disabled]="archiving || updatingTasks.size > 0">Archive Completed</button>
+  <div class="tasks">
+    @for (task of tasks; track task.id) {
+      <div class="task" [class.completed]="task.completed">
+        <div class="title">{{ task.title }}</div>
+        <div class="deadline">
+          @if (task.deadline) {
+            <span>{{ task.deadline }}</span>
+          }
+        </div>
+        <div class="actions">
+          <input type="checkbox" [(ngModel)]="task.completed" (change)="handleChange(task)" [disabled]="archiving || updatingTasks.has(task)" [attr.aria-label]="'Zakończ zadanie: ' + task.title" />
+        </div>
+      </div>
+    }
+  </div>
+</div>
